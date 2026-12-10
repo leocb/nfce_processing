@@ -15,7 +15,14 @@ setup_logging()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
-app.add_middleware(CORSMiddleware, allow_origins=["https://listas.leobottaro.com", "https://realtime-shopping-lists.pages.dev", "http://localhost:5173"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"], max_age=86400)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_methods=settings.cors_method_list,
+    allow_headers=settings.cors_header_list,
+    max_age=settings.cors_max_age,
+)
 
 app.include_router(health_router)
 app.include_router(nfce_router)

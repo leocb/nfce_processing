@@ -78,3 +78,20 @@ A imagem usa `PORT` com default `8000`, evitando porta fixa e ficando compatíve
 - Parser focado em layout público da NFC-e SP; variações grandes de HTML podem cair no modo parcial.
 - Estratégia de extração de itens usa parse estruturado com fallback regex textual; pode precisar ajustes para novos layouts.
 - `novos_itens_catalogo` retorna todos os itens como potenciais novos itens com categoria inicial `Pendente`.
+
+## Variáveis de ambiente
+
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `APP_NAME` | `nfce-processor-api` | Nome exibido no FastAPI. |
+| `APP_VERSION` | `1.0.0` | Versão exibida no FastAPI. |
+| `HOST` | `0.0.0.0` | Endereço de bind do Uvicorn. |
+| `PORT` | `8000` | Porta do Uvicorn. |
+| `REQUEST_TIMEOUT_SECONDS` | `30` | Timeout da consulta à SEFAZ. |
+| `USER_AGENT` | Chrome 152 | User-Agent da consulta. |
+| `CORS_ORIGINS` | vazio | Origens permitidas, separadas por vírgula. Use `*` para todas. |
+| `CORS_ALLOW_METHODS` | `GET,POST,OPTIONS` | Métodos permitidos. |
+| `CORS_ALLOW_HEADERS` | `Content-Type` | Headers permitidos. |
+| `CORS_MAX_AGE` | `86400` | Cache do preflight em segundos. |
+
+Copie `.env.example` para `.env` e ajuste os valores. O `docker-compose.yml` usa esses valores.
