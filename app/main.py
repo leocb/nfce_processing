@@ -2,6 +2,7 @@ import logging
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes.health import router as health_router
@@ -14,6 +15,8 @@ setup_logging()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
+app.add_middleware(CORSMiddleware, allow_origins=["https://listas.leobottaro.com", "https://realtime-shopping-lists.pages.dev", "http://localhost:5173"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"], max_age=86400)
+
 app.include_router(health_router)
 app.include_router(nfce_router)
 

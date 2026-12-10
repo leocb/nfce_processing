@@ -53,7 +53,7 @@ curl -X POST 'http://localhost:8000/process-nfce' \
 ## Testes
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
 ## Deploy no Render
